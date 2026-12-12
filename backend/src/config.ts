@@ -12,6 +12,13 @@ export interface AppConfig {
   corsOrigin: string;
 }
 
+export interface SeedConfig {
+  dbPath: string;
+  adminName: string;
+  adminEmail: string;
+  adminPassword: string;
+}
+
 /**
  * The only module allowed to read process.env directly.
  * Centralizing config makes missing variables fail fast at startup.
@@ -32,5 +39,22 @@ export function loadConfig(): AppConfig {
     jwtSecret,
     jwtExpiresIn: (process.env.JWT_EXPIRES_IN ?? '1d') as SignOptions['expiresIn'],
     corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+  };
+}
+
+export function loadSeedConfig(): SeedConfig {
+  const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@eventbook.local';
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword || adminPassword.trim().length < 6) {
+    throw new Error(
+      'ADMIN_PASSWORD environment variable (min 6 chars) is required to seed admin'
+    );
+  }
+
+  return {
+    dbPath: process.env.DB_PATH ?? './data/tickets.db',
+    adminName: process.env.ADMIN_NAME ?? 'Site Admin',
+    adminEmail,
+    adminPassword,
   };
 }
