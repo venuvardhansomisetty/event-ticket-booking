@@ -3,10 +3,18 @@ import { ConflictError, ForbiddenError, ValidationError } from '../errors/AppErr
 
 const CENTS_PER_UNIT = 100;
 
-export function validateTicketCount(tickets: number, seatsAvailable: number): void {
-  if (!Number.isInteger(tickets) || tickets < 1) {
-    throw new ValidationError('Tickets must be a whole number of at least 1');
+/**
+ * Shared guard for whole-number quantities (tickets requested, seats added)
+ * so every quantity rule enforces the same boundary consistently.
+ */
+function requirePositiveWholeNumber(value: number, fieldLabel: string): void {
+  if (!Number.isInteger(value) || value < 1) {
+    throw new ValidationError(`${fieldLabel} must be a whole number of at least 1`);
   }
+}
+
+export function validateTicketCount(tickets: number, seatsAvailable: number): void {
+  requirePositiveWholeNumber(tickets, 'Tickets');
 
   // Reject with 409 Conflict because the request shape is valid, but current seat stock is too low
   if (tickets > seatsAvailable) {
@@ -15,9 +23,7 @@ export function validateTicketCount(tickets: number, seatsAvailable: number): vo
 }
 
 export function validateSeatAddition(seats: number): void {
-  if (!Number.isInteger(seats) || seats < 1) {
-    throw new ValidationError('Seats to add must be a whole number of at least 1');
-  }
+  requirePositiveWholeNumber(seats, 'Seats to add');
 }
 
 export function calculateTotalPrice(ticketPrice: number, tickets: number): number {
