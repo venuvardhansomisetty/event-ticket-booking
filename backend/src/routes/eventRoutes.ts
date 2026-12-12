@@ -1,10 +1,12 @@
 import { RequestHandler, Router } from 'express';
+import { BookingController } from '../controllers/BookingController';
 import { EventController } from '../controllers/EventController';
 import { asyncHandler } from '../http/asyncHandler';
 import { requireAdmin } from '../middleware/auth';
 
 export function createEventRoutes(
   controller: EventController,
+  bookingController: BookingController,
   authenticateMiddleware: RequestHandler
 ): Router {
   const router = Router();
@@ -20,6 +22,9 @@ export function createEventRoutes(
   router.post('/', requireAdmin, asyncHandler(controller.create));
   router.put('/:id', requireAdmin, asyncHandler(controller.update));
   router.delete('/:id', requireAdmin, asyncHandler(controller.remove));
+
+  router.post('/:id/book', asyncHandler(bookingController.book));
+  router.post('/:id/add-seats', requireAdmin, asyncHandler(bookingController.addSeats));
 
   return router;
 }
