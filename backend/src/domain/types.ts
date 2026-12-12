@@ -38,3 +38,11 @@ export interface Booking {
   bookedAt: string;
   status: BookingStatus;
 }
+
+export interface BookingWithEvent extends Booking {
+  eventCode: string;
+  eventName: string;
+  venue: string;
+  category: string;
+  eventDateTime: string;
+}

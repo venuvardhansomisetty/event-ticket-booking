@@ -70,6 +70,26 @@ export class FakeEventRepository implements EventRepository {
     return { ...updated };
   }
 
+  adjustSeats(id: string, delta: number, updatedAt: string): Event | null {
+    const existing = this.events.get(id);
+    if (!existing) {
+      return null;
+    }
+
+    const nextSeats = existing.seatsAvailable + delta;
+    if (nextSeats < 0) {
+      return null;
+    }
+
+    const updated: Event = {
+      ...existing,
+      seatsAvailable: nextSeats,
+      updatedAt,
+    };
+    this.events.set(id, updated);
+    return { ...updated };
+  }
+
   delete(id: string): boolean {
     return this.events.delete(id);
   }

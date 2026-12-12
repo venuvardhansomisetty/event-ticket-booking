@@ -47,5 +47,6 @@ export interface EventRepository {
   findUpcoming(nowIso: string): Event[];
   search(filters: EventSearchFilters): Event[];
   update(id: string, input: UpdateEventInput): Event | null;
+  adjustSeats(id: string, delta: number, updatedAt: string): Event | null;
   delete(id: string): boolean;
 }
