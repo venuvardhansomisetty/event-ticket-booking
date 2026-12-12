@@ -182,6 +182,23 @@ export class SqliteEventRepository implements EventRepository {
     return next;
   }
 
+  adjustSeats(id: string, delta: number, updatedAt: string): Event | null {
+    // Atomic conditional update prevents seats_available from ever dropping below zero
+    const result = this.db
+      .prepare(
+        `UPDATE events
+         SET seats_available = seats_available + ?, updated_at = ?
+         WHERE id = ? AND seats_available + ? >= 0`
+      )
+      .run(delta, updatedAt, id, delta);
+
+    if (result.changes === 0) {
+      return null;
+    }
+
+    return this.findById(id);
+  }
+
   delete(id: string): boolean {
     const result = this.db.prepare('DELETE FROM events WHERE id = ?').run(id);
     return result.changes > 0;
