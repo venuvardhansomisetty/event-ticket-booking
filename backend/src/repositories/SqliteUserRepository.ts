@@ -1,4 +1,5 @@
 import { SqliteDatabase } from '../db/database';
+import { isUniqueConstraintError } from '../db/sqliteErrors';
 import { User, UserRole } from '../domain/types';
 import { ConflictError } from '../errors/AppError';
 import { CreateUserInput, UserRepository } from './UserRepository';
@@ -66,14 +67,4 @@ function mapRowToUser(row: UserRow): User {
     role: row.role,
     createdAt: row.created_at,
   };
-}
-
-function isUniqueConstraintError(err: unknown): boolean {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    typeof (err as { code: unknown }).code === 'string' &&
-    (err as { code: string }).code.startsWith('SQLITE_CONSTRAINT')
-  );
 }

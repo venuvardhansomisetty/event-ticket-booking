@@ -1,4 +1,5 @@
 import { SqliteDatabase } from '../db/database';
+import { isUniqueConstraintError } from '../db/sqliteErrors';
 import { Event } from '../domain/types';
 import { ConflictError } from '../errors/AppError';
 import {
@@ -200,14 +201,4 @@ function mapRowToEvent(row: EventRow): Event {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
-}
-
-function isUniqueConstraintError(err: unknown): boolean {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    typeof (err as { code: unknown }).code === 'string' &&
-    (err as { code: string }).code.startsWith('SQLITE_CONSTRAINT')
-  );
 }
