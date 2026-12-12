@@ -15,6 +15,8 @@ export function createDatabase(dbPath: string): SqliteDatabase {
   const db = new Database(dbPath);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
+  // Wait briefly for concurrent writers instead of failing immediately with SQLITE_BUSY
+  db.pragma('busy_timeout = 5000');
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -41,6 +43,18 @@ export function createDatabase(dbPath: string): SqliteDatabase {
 
     CREATE INDEX IF NOT EXISTS idx_events_date_time ON events (date_time);
     CREATE INDEX IF NOT EXISTS idx_events_category ON events (category);
+
+    CREATE TABLE IF NOT EXISTS bookings (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+      tickets INTEGER NOT NULL CHECK (tickets >= 1),
+      total_price REAL NOT NULL CHECK (total_price >= 0),
+      booked_at TEXT NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('confirmed', 'cancelled'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_bookings_user_id ON bookings (user_id);
   `);
 
   return db;
