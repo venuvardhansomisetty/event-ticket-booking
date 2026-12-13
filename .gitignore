@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Compiled TypeScript output
+# Compiled TypeScript output and incremental build cache
 dist/
+*.tsbuildinfo
 
 # Test coverage reports
 coverage/
