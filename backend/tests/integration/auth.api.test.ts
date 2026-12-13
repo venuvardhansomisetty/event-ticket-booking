@@ -128,4 +128,26 @@ describe('Auth API integration (real SQLite file)', () => {
     expect(res.status).toBe(404);
     expect(res.body.error).toBeDefined();
   });
+
+  it('normalizes trailing slashes and supports comma-separated CORS_ORIGIN values', async () => {
+    const corsBuilt = buildApp({
+      dbPath: path.join(tempDir, 'cors-test.db'),
+      jwtSecret: 'integration-test-secret-32-characters',
+      corsOrigin: 'http://localhost:5173, https://frontend-mljl.vercel.app/',
+    });
+
+    try {
+      const res = await request(corsBuilt.app)
+        .options('/api/auth/register')
+        .set('Origin', 'https://frontend-mljl.vercel.app')
+        .set('Access-Control-Request-Method', 'POST');
+
+      expect(res.status).toBe(204);
+      expect(res.headers['access-control-allow-origin']).toBe(
+        'https://frontend-mljl.vercel.app'
+      );
+    } finally {
+      corsBuilt.db.close();
+    }
+  });
 });

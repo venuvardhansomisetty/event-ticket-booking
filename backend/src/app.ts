@@ -52,10 +52,12 @@ export function buildApp(options: BuildAppOptions): BuiltApp {
   const bookingController = new BookingController(bookingService);
   const requireAuth = authenticate(tokenService);
 
+  const allowedOrigins = parseCorsOrigins(options.corsOrigin ?? 'http://localhost:5173');
+
   const app = express();
   app.use(
     cors({
-      origin: options.corsOrigin ?? 'http://localhost:5173',
+      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     })
   );
   app.use(express.json());
@@ -76,4 +78,11 @@ export function buildApp(options: BuildAppOptions): BuiltApp {
   app.use(errorHandler);
 
   return { app, db };
+}
+
+function parseCorsOrigins(raw: string): string[] {
+  return raw
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 }

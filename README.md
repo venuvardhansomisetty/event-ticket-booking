@@ -121,7 +121,7 @@ Open `http://localhost:5173`.
 | `DB_PATH` | Path to the SQLite database file | `./data/tickets.db` |
 | `JWT_SECRET` | Secret used to sign and verify JWT tokens | `replace-with-a-long-random-secret` |
 | `JWT_EXPIRES_IN` | Token lifetime | `1d` |
-| `CORS_ORIGIN` | Allowed frontend origin (no trailing slash) | `http://localhost:5173` |
+| `CORS_ORIGIN` | Allowed frontend origin(s), comma-separated | `http://localhost:5173` |
 | `ADMIN_NAME` | Seeded admin display name | `Site Admin` |
 | `ADMIN_EMAIL` | Seeded admin email | `admin@eventbook.local` |
 | `ADMIN_PASSWORD` | Seeded admin password (min 6 chars) | `replace-with-admin-password` |
@@ -157,8 +157,8 @@ npm run build
 
 - **Backend (`npm run test:coverage`):**
   - **Test Suites:** `14 passed, 14 total` (unit tests with fake repositories + integration tests against real temporary SQLite files and Supertest)
-  - **Tests:** `92 passed, 92 total`
-  - **Coverage:** `93.8%` Statements | `75.47%` Branches | `100%` Functions | `93.77%` Lines
+  - **Tests:** `93 passed, 93 total`
+  - **Coverage:** `93.84%` Statements | `76.39%` Branches | `100%` Functions | `93.8%` Lines
 - **Frontend (`npm test`):**
   - **Test Files:** `4 passed (4)`
   - **Tests:** `10 passed (10)`
