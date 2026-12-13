@@ -204,7 +204,16 @@ npm run build
 ![My Bookings](docs/screenshots/my-bookings.png)
 ![Admin Event Management](docs/screenshots/admin.png)
 -->
-*(Add screenshots of Login, Upcoming Events, Booking Dialog, My Bookings, and Admin Event Management here before final submission.)*
+<img width="1359" height="675" alt="Screenshot 2026-12-13 135954" src="https://github.com/user-attachments/assets/ce335d69-266b-44f2-870f-0e408b812335" />
+<img width="1349" height="632" alt="Screenshot 2026-12-13 140049" src="https://github.com/user-attachments/assets/c7c26477-e720-40e1-85ed-fb7ad024876e" />
+<img width="1350" height="633" alt="Screenshot 2026-12-13 140138" src="https://github.com/user-attachments/assets/214775bc-4892-4d5b-aaea-dee0f181ac2a" />
+<img width="1348" height="628" alt="Screenshot 2026-12-13 140241" src="https://github.com/user-attachments/assets/247b5e6d-4b1d-453e-abd5-0733e436088d" />
+<img width="1350" height="629" alt="Screenshot 2026-12-13 140305" src="https://github.com/user-attachments/assets/5b171c36-f6f9-4869-b80c-710fea0212b4" />
+
+
+
+
+
 
 ---
 
@@ -220,6 +229,6 @@ I used **Antigravity (Google)** and **Claude** as pair-programming assistants wh
   - Verified and ran all Red -> Green -> Refactor test steps, Git commits, local seeding, and Render/Vercel deployments.
   - Reviewed and understood every line of backend and frontend code, error handling, and database queries.
 - **Reflection:**
-  - *(Write 2–3 honest sentences in your own words about how AI helped your speed/learning, where you had to double-check or adjust its output, and what you learned.)*
+  - I am currently at a stage where I am continuously learning and improving as a developer, and I see AI as a senior mentor who guides me through the development process by explaining what to do, why it is needed, and how it works. AI helped me learn faster, explore better approaches, and overcome technical challenges, but I also had to verify its suggestions, understand the generated code, and make adjustments when necessary. I believe we are entering an era where writing every single line of code is becoming less important than understanding what we are building, why we are building it, and being able to take responsibility for the final result.
 
 Complete, unedited AI session logs are included in the `prompts/` directory.
