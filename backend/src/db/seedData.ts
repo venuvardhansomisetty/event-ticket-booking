@@ -57,7 +57,7 @@ export function seedDatabase(db: SqliteDatabase, options: SeedOptions): SeedSumm
       venue: 'Botanical Pavilion',
       category: 'concert',
       dateTime: futureIsoDate(now, 10, 19),
-      ticketPrice: 38,
+      ticketPrice: 499,
       seatsAvailable: 80,
     },
     {
@@ -66,7 +66,7 @@ export function seedDatabase(db: SqliteDatabase, options: SeedOptions): SeedSumm
       venue: 'Foundry Auditorium',
       category: 'conference',
       dateTime: futureIsoDate(now, 18, 9),
-      ticketPrice: 120,
+      ticketPrice: 1499,
       seatsAvailable: 140,
     },
     {
@@ -75,7 +75,7 @@ export function seedDatabase(db: SqliteDatabase, options: SeedOptions): SeedSumm
       venue: 'Northside Stadium',
       category: 'sports',
       dateTime: futureIsoDate(now, 24, 16),
-      ticketPrice: 55,
+      ticketPrice: 799,
       seatsAvailable: 200,
     },
     {
@@ -84,7 +84,7 @@ export function seedDatabase(db: SqliteDatabase, options: SeedOptions): SeedSumm
       venue: 'Royal Lyceum Theatre',
       category: 'theatre',
       dateTime: futureIsoDate(now, 31, 20),
-      ticketPrice: 45,
+      ticketPrice: 650,
       seatsAvailable: 65,
     },
     {
@@ -93,7 +93,7 @@ export function seedDatabase(db: SqliteDatabase, options: SeedOptions): SeedSumm
       venue: 'Old Library Hall',
       category: 'concert',
       dateTime: futureIsoDate(now, 40, 18),
-      ticketPrice: 30,
+      ticketPrice: 399,
       seatsAvailable: 12,
     },
   ];

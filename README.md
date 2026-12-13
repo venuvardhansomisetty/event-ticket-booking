@@ -160,8 +160,8 @@ npm run build
   - **Tests:** `93 passed, 93 total`
   - **Coverage:** `93.84%` Statements | `76.39%` Branches | `100%` Functions | `93.8%` Lines
 - **Frontend (`npm test`):**
-  - **Test Files:** `4 passed (4)`
-  - **Tests:** `10 passed (10)`
+  - **Test Files:** `5 passed (5)`
+  - **Tests:** `11 passed (11)`
 
 ---
 
