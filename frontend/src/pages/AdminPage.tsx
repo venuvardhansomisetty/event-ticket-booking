@@ -19,7 +19,7 @@ const INITIAL_FORM: EventFormState = {
   venue: '',
   category: 'concert',
   dateTime: '',
-  ticketPrice: '25',
+  ticketPrice: '499',
   seatsAvailable: '50',
 };
 
@@ -255,7 +255,7 @@ export function AdminPage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="evt-price" className="block text-sm font-medium text-ink">
-                Price ($)
+                Price (₹)
               </label>
               <input
                 id="evt-price"

@@ -12,22 +12,24 @@ describe('EventCard', () => {
     venue: 'Botanical Pavilion',
     category: 'concert',
     dateTime: '2029-05-10T19:00:00.000Z',
-    ticketPrice: 40,
+    ticketPrice: 499,
     seatsAvailable: 12,
     createdAt: '2026-12-13T00:00:00.000Z',
     updatedAt: '2026-12-13T00:00:00.000Z',
   };
 
-  it('renders ticket details and invokes onSelect when Book Tickets is clicked', async () => {
+  it('renders event picture, ₹ price, ticket details, and invokes onSelect', async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
 
     render(<EventCard event={baseEvent} onSelect={onSelect} />);
 
+    expect(screen.getByRole('img')).toBeInTheDocument();
     expect(screen.getByText('Autumn Courtyard Jazz')).toBeInTheDocument();
     expect(screen.getByText('Botanical Pavilion')).toBeInTheDocument();
     expect(screen.getByText('JAZZ-201')).toBeInTheDocument();
-    expect(screen.getByText('12 seats left')).toBeInTheDocument();
+    expect(screen.getByText('₹499')).toBeInTheDocument();
+    expect(screen.getByText('Only 12 seats left')).toBeInTheDocument();
 
     const button = screen.getByRole('button', { name: 'Book Tickets' });
     expect(button).toBeEnabled();
